@@ -1,0 +1,64 @@
+
+DESCRIBE tb_fatura_baslik;
+id	int(10) unsigned	NO	PRI	NULL	auto_increment	
+firma_id	int(10) unsigned	NO	MUL	1		
+tx_id	varchar(20)	NO		NULL		
+sistem_evrak_no	varchar(20)	NO		NULL		
+fatura_no	varchar(50)	NO		NULL		
+fatura_tipi	enum('AF','AIF','SF','SIF')	NO		NULL		
+tarih	date	NO		NULL		
+vade_tarihi	date	YES		NULL		
+cari_id	int(10) unsigned	NO		NULL		
+depo_id	int(10) unsigned	YES		NULL		
+doviz_kodu	varchar(5)	YES		TL		
+doviz_kur	decimal(10,4)	YES		1.0000		
+kdvsiz_toplam	decimal(15,2)	YES		0.00		
+doviz_kdvsiz	decimal(15,2)	YES		0.00		
+iskonto_toplam	decimal(15,2)	YES		0.00		
+doviz_iskonto	decimal(15,2)	YES		0.00		
+kdv_toplam	decimal(15,2)	YES		0.00		
+doviz_kdv	decimal(15,2)	YES		0.00		
+genel_toplam	decimal(15,2)	YES		0.00		
+doviz_genel	decimal(15,2)	YES		0.00		
+aciklama	text	YES		NULL		
+ozel1	varchar(20)	YES		NULL		
+durum	enum('AKTIF','IPTAL')	YES		AKTIF		
+sil_mi	tinyint(4)	YES		0		
+kullanici_id	int(10) unsigned	YES		1		
+created_at	datetime	YES		current_timestamp()		
+updated_at	datetime	YES		current_timestamp()	on update current_timestamp()	
+ozel2	varchar(20)	YES		NULL		
+ozel3	varchar(20)	YES		NULL		
+ozel4	varchar(20)	YES		NULL		
+ozel5	varchar(20)	YES		NULL		
+ozel6	varchar(20)	YES		NULL		
+ozel7	varchar(20)	YES		NULL		
+ozel8	varchar(20)	YES		NULL		
+
+DESCRIBE tb_fatura_satirlar;
+id	int(10) unsigned	NO	PRI	NULL	auto_increment	
+firma_id	int(10) unsigned	NO		1		
+tx_id	varchar(20)	NO	MUL	NULL		
+sistem_evrak_no	varchar(20)	NO		NULL		
+hareket_id	varchar(30)	NO	MUL	NULL		
+ref_id	varchar(30)	YES	MUL	NULL		
+fatura_id	int(10) unsigned	NO	MUL	NULL		
+stok_id	int(10) unsigned	NO	MUL	NULL		
+miktar	decimal(15,3)	NO		NULL		
+birim	varchar(10)	YES		AD		
+birim_fiyat	decimal(15,4)	NO		NULL		
+iskonto1_oran	decimal(5,2)	YES		0.00		
+iskonto1_tutar	decimal(15,2)	YES		0.00		
+iskonto2_oran	decimal(5,2)	YES		0.00		
+iskonto2_tutar	decimal(15,2)	YES		0.00		
+iskonto_toplam	decimal(15,2)	YES		0.00		
+kdvsiz_tutar	decimal(15,2)	NO		NULL		
+doviz_kdvsiz	decimal(15,4)	YES		0.0000		
+kdv_oran	decimal(5,2)	YES		20.00		
+kdv_tutar	decimal(15,2)	YES		0.00		
+doviz_kdv	decimal(15,4)	YES		0.0000		
+kdvli_tutar	decimal(15,2)	NO		NULL		
+doviz_kdvli	decimal(15,4)	YES		0.0000		
+doviz_fiyat	decimal(15,4)	YES		0.0000		
+aciklama	varchar(200)	YES		NULL		
+created_at	datetime	YES		current_timestamp()		
